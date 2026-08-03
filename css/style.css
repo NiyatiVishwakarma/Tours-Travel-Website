@@ -1,0 +1,533 @@
+/* =========================================================
+   RAHI EXPEDITIONS — design tokens
+   Concept: field journal / cartography. Paper, brass, ink.
+   Small-group journeys across India: desert, backwater,
+   monsoon forest, high-altitude cold desert.
+   ========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600;9..144,700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=Space+Mono:wght@400;700&display=swap');
+
+:root {
+  --ink-navy:   #1B2A3D;
+  --paper:      #EDE6D6;
+  --paper-dark: #E2D8C2;
+  --brass:      #B08D57;
+  --brass-dark: #8C6D3F;
+  --teal:       #2F5D62;
+  --rust:       #A8452F;
+  --charcoal:   #2B2B28;
+  --cream-text: #F5F0E4;
+
+  --font-display: 'Fraunces', serif;
+  --font-body: 'Source Serif 4', serif;
+  --font-mono: 'Space Mono', monospace;
+
+  --rule: 1px solid rgba(43,43,40,0.22);
+  --rule-light: 1px solid rgba(245,240,228,0.28);
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--charcoal);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+a { color: inherit; }
+
+img, svg { max-width: 100%; display: block; }
+
+.wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  margin: 0 0 0.4em;
+  color: var(--ink-navy);
+  letter-spacing: -0.01em;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--brass-dark);
+}
+
+/* -------------------- HEADER / BOARDING-PASS NAV -------------------- */
+
+.site-header {
+  background: var(--ink-navy);
+  color: var(--cream-text);
+  border-bottom: 3px double var(--brass);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 32px;
+  max-width: 1120px;
+  margin: 0 auto;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.logo {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  color: var(--cream-text);
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.logo span.mark {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--brass);
+  letter-spacing: 0.1em;
+  border: 1px solid var(--brass);
+  padding: 2px 6px;
+  border-radius: 2px;
+}
+
+nav.ticket {
+  display: flex;
+  border: var(--rule-light);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+nav.ticket a {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--cream-text);
+  padding: 10px 16px;
+  border-right: 1px dashed rgba(245,240,228,0.3);
+  position: relative;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+nav.ticket a:last-child { border-right: none; }
+
+nav.ticket a:hover { background: rgba(176,141,87,0.18); }
+
+nav.ticket a.active {
+  background: var(--brass);
+  color: var(--ink-navy);
+  font-weight: 700;
+}
+
+/* -------------------- HERO -------------------- */
+
+.hero {
+  background:
+    radial-gradient(ellipse at 80% -10%, rgba(176,141,87,0.18), transparent 55%),
+    var(--ink-navy);
+  color: var(--cream-text);
+  padding: 88px 0 72px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero .wrap { position: relative; z-index: 2; }
+
+.hero h1 {
+  color: var(--cream-text);
+  font-size: clamp(34px, 5vw, 58px);
+  line-height: 1.06;
+  max-width: 780px;
+  margin-top: 14px;
+}
+
+.hero p.lede {
+  max-width: 560px;
+  font-size: 19px;
+  color: rgba(245,240,228,0.82);
+  margin: 18px 0 30px;
+}
+
+.hero .eyebrow {
+  color: var(--brass);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.route-line {
+  position: absolute;
+  right: -40px;
+  top: 20px;
+  width: 420px;
+  opacity: 0.5;
+}
+
+.btn {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 13px 26px;
+  border-radius: 2px;
+  border: 1px solid var(--brass);
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.btn-primary {
+  background: var(--brass);
+  color: var(--ink-navy);
+  font-weight: 700;
+}
+.btn-primary:hover { background: #c39c68; transform: translateY(-1px); }
+
+.btn-ghost {
+  color: var(--cream-text);
+  border-color: rgba(245,240,228,0.5);
+  margin-left: 12px;
+}
+.btn-ghost:hover { border-color: var(--brass); color: var(--brass); }
+
+/* -------------------- LEDGER / STATS STRIP -------------------- */
+
+.ledger {
+  background: var(--paper-dark);
+  border-top: var(--rule);
+  border-bottom: var(--rule);
+}
+
+.ledger .wrap {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+}
+
+.ledger-item {
+  padding: 26px 20px;
+  border-right: 1px dashed rgba(43,43,40,0.25);
+  text-align: center;
+}
+.ledger-item:last-child { border-right: none; }
+
+.ledger-num {
+  font-family: var(--font-mono);
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--rust);
+}
+
+.ledger-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--charcoal);
+  opacity: 0.75;
+  margin-top: 4px;
+}
+
+/* -------------------- SECTIONS -------------------- */
+
+section.block { padding: 68px 0; }
+
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 34px;
+  border-bottom: var(--rule);
+  padding-bottom: 18px;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.section-head h2 { font-size: 30px; margin: 4px 0 0; }
+
+/* -------------------- CARD GRID / PASSPORT STAMP -------------------- */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 26px;
+}
+
+.card {
+  background: #fff;
+  border: var(--rule);
+  border-radius: 3px;
+  overflow: hidden;
+  position: relative;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.card:hover { transform: translateY(-4px); box-shadow: 0 14px 26px rgba(27,42,61,0.14); }
+
+.card-scene { height: 168px; position: relative; overflow: hidden; background: var(--paper-dark); }
+
+.card-scene img,
+.postcard-scene img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.card-body { padding: 20px 20px 24px; position: relative; }
+
+.card-body h3 { font-size: 20px; margin-bottom: 6px; }
+
+.card-meta {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--teal);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.card-body p { font-size: 15px; margin: 0; color: rgba(43,43,40,0.85); }
+
+.stamp {
+  position: absolute;
+  top: -34px;
+  right: 18px;
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+  border: 2px solid var(--rust);
+  background: rgba(237,230,214,0.94);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  transform: rotate(-9deg);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+}
+
+.stamp-inner {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  line-height: 1.3;
+  color: var(--rust);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+/* -------------------- TICKET / PACKAGE CARDS -------------------- */
+
+.ticket-card {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  background: #fff;
+  border: var(--rule);
+  border-radius: 3px;
+  margin-bottom: 22px;
+  overflow: hidden;
+}
+
+.ticket-main { padding: 24px 26px; }
+
+.ticket-route {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--teal);
+  letter-spacing: 0.06em;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+
+.ticket-main h3 { font-size: 22px; margin-bottom: 8px; }
+.ticket-main p { margin: 0 0 10px; font-size: 15px; }
+
+.ticket-tags { display: flex; gap: 10px; flex-wrap: wrap; }
+
+.tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  border: 1px solid rgba(43,43,40,0.3);
+  padding: 3px 9px;
+  border-radius: 20px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.ticket-stub {
+  background: var(--ink-navy);
+  color: var(--cream-text);
+  padding: 24px 26px;
+  min-width: 200px;
+  border-left: 2px dashed rgba(245,240,228,0.35);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+}
+
+.ticket-price {
+  font-family: var(--font-mono);
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--brass);
+}
+
+.ticket-stub .btn { text-align: center; }
+
+/* -------------------- FOOTER -------------------- */
+
+footer {
+  background: var(--ink-navy);
+  color: rgba(245,240,228,0.7);
+  padding: 44px 0 30px;
+  margin-top: 40px;
+  border-top: 3px double var(--brass);
+}
+
+footer .wrap {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 24px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+footer .coords { letter-spacing: 0.06em; }
+
+footer .foot-nav { display: flex; gap: 18px; }
+footer .foot-nav a { text-decoration: none; color: rgba(245,240,228,0.7); }
+footer .foot-nav a:hover { color: var(--brass); }
+
+/* -------------------- FORMS (contact page) -------------------- */
+
+.doc-form {
+  background: #fff;
+  border: var(--rule);
+  border-radius: 3px;
+  padding: 34px;
+}
+
+.doc-form .field { margin-bottom: 20px; }
+
+.doc-form label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 6px;
+}
+
+.doc-form input,
+.doc-form select,
+.doc-form textarea {
+  width: 100%;
+  font-family: var(--font-body);
+  font-size: 15px;
+  padding: 11px 12px;
+  border: 1px solid rgba(43,43,40,0.3);
+  border-radius: 2px;
+  background: var(--paper);
+  color: var(--charcoal);
+}
+
+.doc-form textarea { resize: vertical; min-height: 110px; }
+
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+.info-strip {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 2;
+  color: var(--charcoal);
+}
+
+/* -------------------- GALLERY / POSTCARDS -------------------- */
+
+.postcard {
+  background: #fff;
+  border: var(--rule);
+  border-radius: 2px;
+  padding: 10px;
+  transform: rotate(0deg);
+}
+.postcard:nth-child(odd) { transform: rotate(-1.1deg); }
+.postcard:nth-child(even) { transform: rotate(1.1deg); }
+
+.postcard-scene { height: 190px; margin-bottom: 10px; position: relative; overflow: hidden; background: var(--paper-dark); }
+
+.postcard-caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 4px 4px;
+}
+
+.postcard-caption h3 {
+  font-size: 16px;
+  margin: 0;
+  font-style: italic;
+}
+
+.postmark {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--rust);
+  border: 1px solid var(--rust);
+  border-radius: 50%;
+  width: 46px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  line-height: 1.15;
+  text-transform: uppercase;
+  transform: rotate(6deg);
+}
+
+/* -------------------- RESPONSIVE -------------------- */
+
+@media (max-width: 860px) {
+  .grid { grid-template-columns: repeat(2, 1fr); }
+  .ledger .wrap { grid-template-columns: repeat(2, 1fr); }
+  .ledger-item:nth-child(2) { border-right: none; }
+  .two-col { grid-template-columns: 1fr; }
+  .ticket-card { grid-template-columns: 1fr; }
+  .ticket-stub { border-left: none; border-top: 2px dashed rgba(245,240,228,0.35); }
+}
+
+@media (max-width: 620px) {
+  .grid { grid-template-columns: 1fr; }
+  .ledger .wrap { grid-template-columns: 1fr; }
+  .ledger-item { border-right: none; border-bottom: 1px dashed rgba(43,43,40,0.25); }
+  .header-inner { flex-direction: column; align-items: flex-start; }
+  nav.ticket { flex-wrap: wrap; width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; scroll-behavior: auto !important; }
+}
+
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--rust);
+  outline-offset: 2px;
+}
